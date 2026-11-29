@@ -4,6 +4,11 @@ import os
 import strconv
 import regex
 
+const older_type_keywords = ['d', 'discrete', 'c', 'continuous', 'string', 'basket']
+const older_flag_keywords = ['i', 'ignore', 'c', 'class', 'm', 'meta']
+const newer_flag_chars = 'cimCDTS'
+
+
 // load_file returns a struct containing the datafile's contents,
 // suitable for generating a classifier
 //
@@ -37,19 +42,109 @@ pub fn load_file(path string, opts LoadOptions) Dataset {
 // ```v
 // assert file_type('datasets/iris.tab') == 'orange_older'
 // ```
+// pub fn file_type(path string) string {
+// 	header := os.read_lines(path.trim_space()) or { panic('Failed to open ${path} in file_type()') }
+// 	// header := os.read_lines(path.trim_space())!
+// 	if os.file_ext(path) == '.arff' {
+// 		return 'arff'
+// 	}
+// 	if os.file_ext(path) == '.csv' {
+// 		return 'csv'
+// 	}
+// 	if header[2].split('\t').any(it == 'c' || it == 'class') {
+// 		return 'orange_older'
+// 	}
+// 	return 'orange_newer'
+// }
+
+// file_type returns 'arff', 'csv', 'orange_older', 'orange_newer' or 'unknown'.
 pub fn file_type(path string) string {
-	header := os.read_lines(path.trim_space()) or { panic('Failed to open ${path} in file_type()') }
-	// header := os.read_lines(path.trim_space())!
-	if os.file_ext(path) == '.arff' {
+	ext := os.file_ext(path)
+	if ext == '.arff' {
 		return 'arff'
 	}
-	if os.file_ext(path) == '.csv' {
+	if ext == '.csv' {
 		return 'csv'
 	}
-	if header[2].split('\t').any(it == 'c' || it == 'class') {
+	lines := os.read_lines(path.trim_space()) or { return 'unknown' }
+	return orange_file_type(lines)
+}
+
+// orange_file_type classifies the lines of a tab-delimited file.
+fn orange_file_type(lines []string) string {
+	if lines.len == 0 || lines[0].trim_space() == '' {
+		return 'unknown'
+	}
+	if lines[0].split('\t').any(has_newer_flag_prefix(it)) {
+		return 'orange_newer'
+	}
+	if is_orange_older(lines) {
 		return 'orange_older'
 	}
 	return 'orange_newer'
+}
+
+// has_newer_flag_prefix is true for names like 'c#class' or 'CD#age'.
+fn has_newer_flag_prefix(field string) bool {
+	idx := field.index('#') or { return false }
+	if idx == 0 {
+		return false
+	}
+	for ch in field[..idx] {
+		if !newer_flag_chars.contains(ch.ascii_str()) {
+			return false
+		}
+	}
+	return true
+}
+
+fn is_orange_older(lines []string) bool {
+	if lines.len < 3 {
+		return false
+	}
+	names := lines[0].trim_right('\r').split('\t')
+	types := lines[1].trim_right('\r').split('\t')
+	flags := lines[2].trim_right('\r').split('\t')
+	if types.len != names.len || flags.len > names.len {
+		return false
+	}
+	mut has_type_evidence := false
+	for t in types {
+		tt := t.trim_space()
+		if tt == '' {
+			return false
+		}
+		if tt in older_type_keywords || tt.contains(' ') {
+			has_type_evidence = true
+		}
+	}
+	if !has_type_evidence {
+		return false
+	}
+	for f in flags {
+		if !valid_older_flag_field(f) {
+			return false
+		}
+	}
+	return true
+}
+
+// valid_older_flag_field accepts an empty field or space-separated tokens
+// from older_flag_keywords, where '-dc' is followed by its value token.
+fn valid_older_flag_field(field string) bool {
+	tokens := field.trim_space().split(' ').filter(it != '')
+	mut i := 0
+	for i < tokens.len {
+		if tokens[i] == '-dc' {
+			i += 2
+			continue
+		}
+		if tokens[i] !in older_flag_keywords {
+			return false
+		}
+		i += 1
+	}
+	return true
 }
 
 fn extract_words(line string) []string {

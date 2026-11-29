@@ -5,7 +5,8 @@ import math.stats
 
 const analyze_help = '
 Description:
-"analyze" displays on the console, tables containing information about a
+"analyze" displays
+++++++++ on the console, tables containing information about a
 datafile\'s type, the attributes, and the class attribute. The tables are:
 1. a list of attributes, their types, the unique values, and a count of
 missing values;

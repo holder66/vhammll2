@@ -263,6 +263,7 @@ fn get_options(args []string) Options {
 	}
 	opts.uniform_bins = flag(args, ['-u', '--uniform'])
 	opts.show_flag = flag(args, ['-s', '--short'])
+	opts.expanded_flag = flag(args, ['-e', '--expanded'])
 	opts.show_attributes_flag = flag(args, ['-ea'])
 	opts.multiple_flag = flag(args, ['-m', '--multiple'])
 	opts.break_on_all_flag = flag(args, ['-ma'])

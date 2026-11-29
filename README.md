@@ -92,7 +92,7 @@ For bug reports and feature requests, please raise an issue on [github](https://
 For faster runtime, compile with the `-prod` (production) flag:
 
 ```sh
-v -prod -o vhammll2 src/
+v -prod -o vhammll2
 ./vhammll2 explore datasets/iris.tab
 ```
 

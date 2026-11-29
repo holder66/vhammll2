@@ -143,16 +143,16 @@ fn bin_single_value[T](value T, min T, max T, bins int) u8 {
 	return bin
 }
 
-// convert_to_one_bit
-fn convert_to_one_bit(value int) u32 {
-	mut one_bit := u32(0)
-	if value == 1 {
-		one_bit = u32(1)
-	} else if value > 1 {
-		one_bit = 1 << value
-	}
-	return one_bit
-}
+// // convert_to_one_bit
+// fn convert_to_one_bit(value int) u32 {
+// 	mut one_bit := u32(0)
+// 	if value == 1 {
+// 		one_bit = u32(1)
+// 	} else if value > 1 {
+// 		one_bit = 1 << value
+// 	}
+// 	return one_bit
+// }
 
 // hamming_distance returns the Hamming distance between two arrays of bit
 // values; it is predicated on each value having at most one bit set.

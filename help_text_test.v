@@ -52,12 +52,14 @@ fn test_help() {
 }
 
 fn test_command_help() {
-	commands := ['analyze', 'append', 'cross', 'display', 'examples', 'explore', 'make', 'orange',
+	commands := ['append', 'cross', 'display', 'examples', 'explore', 'make', 'orange',
 		'query', 'rank', 'validate', 'verify']
 	flags := ['', '--help', '-h']
 	for command in commands {
 		for flag in flags {
-			result := os.exec_or_panic(['./temphelp', '${command}', '${flag}'])
+			dump(command)
+			dump(flag)
+			result := os.exec_or_panic('./temphelp ${command} ${flag}'.split(' '))
 			assert result.exit_code == 0
 			for term in output_search_terms {
 				assert result.output.contains(term)

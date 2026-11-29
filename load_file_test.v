@@ -30,6 +30,57 @@ fn test_file_type() {
 	// }
 }
 
+fn test_older_with_class_flag() {
+	lines := ['a\tb\tc', 'discrete\tcontinuous\td', '\t\tclass']
+	assert orange_file_type(lines) == 'orange_older'
+}
+
+fn test_older_without_class_flag() {
+	lines := ['a\tb', 'd\tc', '', '1\t2.5']
+	assert orange_file_type(lines) == 'orange_older'
+}
+
+fn test_older_with_value_list_and_dont_care() {
+	lines := ['color\tsize', 'red green blue\tcontinuous', '-dc ?\tmeta', 'red\t3']
+	assert orange_file_type(lines) == 'orange_older'
+}
+
+fn test_newer_with_prefixes() {
+	lines := ['c#class\tC#age\tm#id', 'a\t3\tx1', 'b\t4\tx2']
+	assert orange_file_type(lines) == 'orange_newer'
+}
+
+fn test_newer_without_prefixes() {
+	lines := ['name\tage\tspecies', 'bob\t30\tcat', 'amy\t25\tdog']
+	assert orange_file_type(lines) == 'orange_newer'
+}
+
+fn test_short_file_does_not_panic() {
+	assert orange_file_type(['a\tb', '1\t2']) == 'orange_newer'
+}
+
+fn test_empty_or_blank_is_unknown() {
+	assert orange_file_type([]string{}) == 'unknown'
+	assert orange_file_type(['   ', 'x']) == 'unknown'
+}
+
+fn test_invalid_flag_line_is_not_older() {
+	lines := ['a\tb', 'd\tc', 'bogus\tclass']
+	assert orange_file_type(lines) == 'orange_newer'
+}
+
+fn test_extensions_and_missing_file() ! {
+	dir := os.join_path(os.temp_dir(), 'vhammll2_ft_${os.getpid()}')
+	os.mkdir_all(dir)!
+	defer { os.rmdir_all(dir) or {} }
+	assert file_type(os.join_path(dir, 'x.csv')) == 'csv'
+	assert file_type(os.join_path(dir, 'x.arff')) == 'arff'
+	assert file_type(os.join_path(dir, 'missing.tab')) == 'unknown'
+	empty := os.join_path(dir, 'empty.tab')
+	os.write_file(empty, '')!
+	assert file_type(empty) == 'unknown'
+}
+
 /*
 The existing attribute type codes are, for orange-newer:
 Attribute names in the column header can be preceded with a label followed by a hash. Use c for class and m for meta attribute, i to ignore a column, w for weights column, and C, D, T, S for continuous, discrete, time, and string attribute types. Examples: C#mph, mS#name, i#dummy.

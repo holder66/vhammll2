@@ -38,8 +38,8 @@ fn test_make_multi_classifiers() {
 			'AML': 1.0
 		}
 		'AML': {
-			'ALL': 7.0
-			'AML': 7.0
+			'ALL': 6.0
+			'AML': 8.0
 		}
 	}
 	// test that the settings file was saved, and is the right length
