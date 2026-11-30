@@ -13,33 +13,37 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Dependencies: `https://github.com/holder66/vsl` and `https://github.com/hungrybluedev/chalk`
 
+## Layout
+
+The library module (`module vhammll2`) lives in the repository root. The CLI entry point is `cli/main.v`, a small `module main` that calls `vhammll2.cli()`. The repo is expected to be cloned at `~/.vmodules/vhammll2` so that `import vhammll2` resolves.
+
 ## Commands
 
 ### Build and run
 ```sh
-v run src/main.v <command> [options] <path_to_datafile>
-# or after installing:
-vhammll2 <command> [options] <path_to_datafile>
+v run cli/ <command> [options] <path_to_datafile>
+# or after building:
+./vhammll2 <command> [options] <path_to_datafile>
 ```
 
 ### Run all tests
 ```sh
-v test src/
+v test .
 ```
 
 ### Run a single test file
 ```sh
-v test src/verify_test.v
+v test verify_test.v
 ```
 
 ### Run tests with verbose output
 ```sh
-v -stats test src/
+v -stats test .
 ```
 
 ### Build the binary
 ```sh
-v -o vhammll2 src/
+v -o vhammll2 cli/
 ```
 
 ## CLI commands

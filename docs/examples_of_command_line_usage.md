@@ -6,27 +6,27 @@ In your terminal, navigate to the vhammll2 directory:
 
 ```sh
 % cd <vhammll2 directory>
-% v -prod -o vhammll2 src/
+% v -prod -o vhammll2 cli/
 ```
 
 Now you can run the app with command line entries starting with `% ./vhammll2`,
 as in `% ./vhammll2 analyze datasets/anneal.tab`.
-Sometimes, it may be more convenient to start with `% v run src/main.v`, as in
-`% v run src/main.v verify -t datasets/bcw174test.txt datasets/bcw350train.txt`.
+Sometimes, it may be more convenient to start with `% v run cli/`, as in
+`% v run cli/ verify -t datasets/bcw174test.txt datasets/bcw350train.txt`.
 
 ## Getting help
 
-`% v run src/main.v --help` or
-`% v run src/main.v -h` or simply,
-`% v run src/main.v`
+`% v run cli/ --help` or
+`% v run cli/ -h` or simply,
+`% v run cli/`
 
 For individual commands, use this pattern:
 
-`% v run src/main.v analyze --help` or
+`% v run cli/ analyze --help` or
 
-`% v run src/main.v analyze -h` or
+`% v run cli/ analyze -h` or
 
-`% v run src/main.v analyze`
+`% v run cli/ analyze`
 
 ## Analyzing a dataset
 
