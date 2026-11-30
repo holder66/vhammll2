@@ -5,7 +5,7 @@ import os
 const output_search_terms = [
 	'Description:',
 	'Usage:',
-	'Options:',
+	'Options:'
 ]
 
 const main_text = '// temphelp.v
@@ -39,9 +39,9 @@ fn testsuite_end() {
 	os.rmdir_all('tempfolders/tempfolder_help_text') or { panic(err) }
 }
 
+// test_help tests if the vhammll2 help calls execute successfully and return all three sections as called for by const output_search_terms
 fn test_help() {
 	flags := ['', '--help', '-h']
-
 	for flag in flags {
 		result := os.exec_or_panic(['./temphelp', '${flag}'])
 		assert result.exit_code == 0
@@ -51,14 +51,22 @@ fn test_help() {
 	}
 }
 
+fn test_command_no_args() {
+	commands := ['analyze', 'append', 'cross', 'display', 'examples', 'explore', 'make', 'orange', 'query', 'rank', 'validate', 'verify']
+	for command in commands {
+		result := os.exec_or_panic('./temphelp ${command}'.split(' '))
+		assert result.exit_code == 0
+		for term in output_search_terms {
+			assert result.output.contains(term)
+		}
+	}	
+}
+
 fn test_command_help() {
-	commands := ['append', 'cross', 'display', 'examples', 'explore', 'make', 'orange',
-		'query', 'rank', 'validate', 'verify']
-	flags := ['', '--help', '-h']
+	commands := ['analyze', 'append', 'cross', 'display', 'examples', 'explore', 'make', 'orange', 'query', 'rank', 'validate', 'verify']
+	flags := ['--help', '-h']
 	for command in commands {
 		for flag in flags {
-			dump(command)
-			dump(flag)
 			result := os.exec_or_panic('./temphelp ${command} ${flag}'.split(' '))
 			assert result.exit_code == 0
 			for term in output_search_terms {

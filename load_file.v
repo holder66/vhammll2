@@ -75,7 +75,7 @@ fn orange_file_type(lines []string) string {
 	if lines.len == 0 || lines[0].trim_space() == '' {
 		return 'unknown'
 	}
-	if lines[0].split('\t').any(has_newer_flag_prefix(it)) {
+	if lines[0].split('\t').any(it.trim_space().starts_with('c#')) {
 		return 'orange_newer'
 	}
 	if is_orange_older(lines) {

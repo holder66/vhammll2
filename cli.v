@@ -103,6 +103,10 @@ S for string attributes.
     then the attribute will be treated as discrete, unless the actual values
     are numbers, in which case it will be treated as continuous.
 
+    NOTE!! Although not part of the Orange Data specification, for the 
+    purpose of vhammll2 a file needs to declare the class variable by
+    prefixing one, and only one, attribute name with 'c#'
+
 OLDER ORANGE FORMAT:
 the information about variable type, etc is contained in two lines:
   in the second line:

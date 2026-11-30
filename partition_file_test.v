@@ -73,7 +73,6 @@ fn make_test_dir(name string) !string {
 
 fn test_sequential_two_partitions() ! {
 	dir := make_test_dir('seq')!
-	dump(dir)
 	defer { os.rmdir_all(dir) or {} }
 	input := make_fixture(dir, 9)!
 	outs := [os.join_path(dir, 'a.tab'), os.join_path(dir, 'b.tab')]
@@ -81,7 +80,6 @@ fn test_sequential_two_partitions() ! {
 	partition_file([2, 1], input, outs, false)!
 
 	a := os.read_lines(outs[0])!
-	dump(a)
 	b := os.read_lines(outs[1])!
 	assert a[..3] == test_header
 	assert b[..3] == test_header
