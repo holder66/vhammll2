@@ -103,15 +103,15 @@ fn plot_explore(result ExploreResult, opts Options) {
 	// 	}
 	// }
 	annotation4 := plot.Annotation{
-		x:          (array_max(x) + array_min(x)) / 2
+		x:          array_min(x) + 1
 		y:          20
-		text:       'args: ${opts.args}'
+		text:       wrap_words(['args: ${opts.args}'], 40)
 		showarrow:  false
 		arrowcolor: 'white'
-		align:      'center'
+		align:      'left'
 		font:       plot.Font{
 			color: 'black'
-			size:  12.0
+			size:  10.0
 		}
 	}
 	title_string := 'Balanced Accuracy by Number of Attributes<br>for "${opts.datafile_path}"'

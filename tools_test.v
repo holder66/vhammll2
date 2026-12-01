@@ -466,3 +466,52 @@ fn test_complementary_indices_partition_the_array() {
 	combined << right
 	assert combined == input
 }
+
+fn test_basic_wrap() {
+	got := wrap_words(['Ave verum corpus natum', 'de Maria Virgine'], 20)
+	assert got == 'Ave verum corpus<br>natum de Maria<br>Virgine'
+}
+
+fn test_narrow_width() {
+	got := wrap_words(['Ave verum corpus natum', 'de Maria Virgine'], 10)
+	assert got == 'Ave verum<br>corpus<br>natum de<br>Maria<br>Virgine'
+}
+
+fn test_elements_joined_with_spaces() {
+	assert wrap_words(['Ave', 'verum'], 20) == 'Ave verum'
+}
+
+fn test_exact_fit_does_not_break() {
+	assert wrap_words(['abc', 'de'], 6) == 'abc de'
+}
+
+fn test_one_over_breaks() {
+	assert wrap_words(['abc', 'de'], 5) == 'abc<br>de'
+}
+
+fn test_overlong_word_kept_intact() {
+	assert wrap_words(['abcdefghij', 'k'], 5) == 'abcdefghij<br>k'
+}
+
+fn test_empty_array() {
+	assert wrap_words([]string{}, 10) == ''
+}
+
+fn test_blank_elements_and_extra_whitespace() {
+	assert wrap_words(['  a  ', '', ' b'], 10) == 'a b'
+}
+
+fn test_non_positive_width_no_wrap() {
+	assert wrap_words(['a', 'b', 'c'], 0) == 'a b c'
+	assert wrap_words(['a', 'b', 'c'], -3) == 'a b c'
+}
+
+fn test_unicode_counts_runes_not_bytes() {
+	// 'été' is 3 runes but 5 bytes; 'été à' is 5 runes
+	assert wrap_words(['été', 'à', 'Noël'], 5) == 'été à<br>Noël'
+}
+
+fn test_single_word() {
+	assert wrap_words(['Gloria'], 3) == 'Gloria'
+}
+

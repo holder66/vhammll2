@@ -686,3 +686,37 @@ fn pick_array_elements_by_index[T](array []T, indices []int) []T {
 	}
 	return result
 }
+
+// wrap_words joins parts with spaces, then greedily packs words into
+// lines of at most n characters (runes), separated by "<br>".
+// A word longer than n is kept intact on its own line.
+// If n <= 0, no wrapping is done.
+pub fn wrap_words(parts []string, n int) string {
+	words := parts.join(' ').fields()
+	if n <= 0 {
+		return words.join(' ')
+	}
+	mut lines := []string{}
+	mut cur := ''
+	mut cur_len := 0
+	for w in words {
+		wl := w.runes().len
+		if cur_len == 0 {
+			cur = w
+			cur_len = wl
+		} else if cur_len + 1 + wl <= n {
+			cur += ' ' + w
+			cur_len += 1 + wl
+		} else {
+			lines << cur
+			cur = w
+			cur_len = wl
+		}
+	}
+	if cur_len > 0 {
+		lines << cur
+	}
+	return lines.join('<br>')
+}
+
+
