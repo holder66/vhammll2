@@ -7,7 +7,7 @@ Here we use the VHamMLL2 classifier to generate a clinical risk calculator, usin
 First, display information about the dataset:
 In your terminal, navigate to the vhammll2 directory
 ```sh
-v run src/main.v analyze datasets/breast-cancer-wisconsin-disc.tab
+v run cli/ analyze datasets/breast-cancer-wisconsin-disc.tab
 ```
 ```sh
 
@@ -58,7 +58,7 @@ processing time: 0 hrs 0 min  0.105 sec
 Rank order the attributes according to their contribution to separating the classes:
 
 ```sh
-v run src/main.v rank datasets/breast-cancer-wisconsin-disc.tab
+v run cli/ rank datasets/breast-cancer-wisconsin-disc.tab
 ```
 ```sh
 
@@ -86,7 +86,7 @@ Note: since this dataset has class imbalance (458 benign vs 241 malignant), VHam
 automatically balances class prevalences.
 
 ```sh
-v run src/main.v explore -w -wr -x -e datasets/breast-cancer-wisconsin-disc.tab
+v run cli/ explore -w -wr -x -e datasets/breast-cancer-wisconsin-disc.tab
 ```
 Note the flags: -w to prevalence-weight nearest neighbor counts; -wr to prevalence-weight when ranking attributes; -x to exclude missing values; -e to show extended results.
 ```sh
@@ -129,7 +129,7 @@ Picking the best combination of attributes to be used, and bin range when there 
 For the purposes of this example, however, let us train our classifier using 4 attributes. Using the "cross" command to see additional stats:
 
 ```sh
-v run src/main.v cross -a 4 -w -wr -e datasets/breast-cancer-wisconsin-disc.tab
+v run cli/ cross -a 4 -w -wr -e datasets/breast-cancer-wisconsin-disc.tab
 ```
 ```sh
 
@@ -164,7 +164,7 @@ processing time: 0 hrs 0 min  0.715 sec
 Using the "make" command generates a classifier (which can be saved to a file with the -o option):
 
 ```sh
-v run src/main.v make -a 4 -w -wr datasets/breast-cancer-wisconsin-disc.tab
+v run cli/ make -a 4 -w -wr datasets/breast-cancer-wisconsin-disc.tab
 ```
 ```sh
 
@@ -191,7 +191,7 @@ processing time: 0 hrs 0 min  0.101 sec
 We can use this trained classifier as a clinical calculator, to classify a new sample of breast tissue (with values of 8, 9, 7, and 8 for the four attributes identified above) as either malignant or benign:
 
 ```sh
-v run src/main.v query -a 4 -w -wr datasets/breast-cancer-wisconsin-disc.tab
+v run cli/ query -a 4 -w -wr datasets/breast-cancer-wisconsin-disc.tab
 ```
 ```sh
 
@@ -219,7 +219,7 @@ neighbour counts would be 4 for malignant and 0 for benign).
 In the real world, important information may not be available. Suppose we have a breast tissue sample where we only have information on the uniformity of cell shape which has a value of 2, and single epithelial cell size with a value of 3:
 
 ```sh
-v run src/main.v query -a 4 -w -wr -p datasets/breast-cancer-wisconsin-disc.tab
+v run cli/ query -a 4 -w -wr -p datasets/breast-cancer-wisconsin-disc.tab
 ```
 ```sh
 
