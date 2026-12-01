@@ -12,7 +12,7 @@ To try the example on your own installation, start by compiling an optimized ver
 In your terminal, navigate to the vhammll2 directory:
 ```sh
 % cd <vhammll2 directory>
-% v -prod -o vhammll2 src/
+% v -prod -o vhammll2 cli/
 ```
 
 Note: processing times are on a 2019 Macbook Pro.

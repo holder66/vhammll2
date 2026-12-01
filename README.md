@@ -9,7 +9,7 @@ A simplified machine learning (ML) library for classification using a nearest ne
 - No `purge` command
 - For cross-validation with folds > 1, random selection is always used
 
-You can incorporate the `vhammll2` functions into your own code, or use the included Command Line Interface app (`src/cli.v`).
+You can incorporate the `vhammll2` functions into your own code, or use the included Command Line Interface app (`cli.v`, with the entry point in `cli/main.v`).
 
 You can use `vhammll2` with your own datasets, or with a selection of publicly available datasets in the `datasets` directory. These files are mostly in [Orange file format](https://orange3.readthedocs.io/projects/orange-data-mining-library/en/latest/reference/data.io.html); there are also datasets in [ARFF (Attribute-Relation File Format)](https://waikato.github.io/weka-wiki/formats_and_processing/arff_stable/) or in comma-separated-values (CSV) as used in [Kaggle](https://www.kaggle.com).
 
@@ -36,10 +36,10 @@ sudo ./v symlink   # add v to your PATH
 Then clone and build vhammll2:
 
 ```sh
-git clone https://github.com/holder66/vhammll2
-cd vhammll2
+git clone https://github.com/holder66/vhammll2 ~/.vmodules/vhammll2
+cd ~/.vmodules/vhammll2
 v install        # installs dependencies
-v -o vhammll2 src/
+v -o vhammll2 cli/
 ```
 
 ### To use as a library in your own project:
@@ -59,7 +59,7 @@ import vhammll2
 ```sh
 ./vhammll2 <command> [options] <path_to_datafile>
 # or without compiling:
-v run src/main.v <command> [options] <path_to_datafile>
+v run cli/ <command> [options] <path_to_datafile>
 ```
 
 For help:
@@ -77,7 +77,7 @@ For help:
 ## Updating
 
 ```sh
-cd vhammll2
+cd ~/.vmodules/vhammll2
 git pull
 ```
 
@@ -92,7 +92,7 @@ For bug reports and feature requests, please raise an issue on [github](https://
 For faster runtime, compile with the `-prod` (production) flag:
 
 ```sh
-v -prod -o vhammll2
+v -prod -o vhammll2 cli/
 ./vhammll2 explore datasets/iris.tab
 ```
 

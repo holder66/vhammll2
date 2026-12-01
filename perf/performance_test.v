@@ -2,7 +2,7 @@
 //
 // These are NOT unit tests — they verify that the library produces expected
 // accuracy metrics on real datasets, and are intentionally kept separate so
-// that `v test src/` remains fast.
+// that `v test .` remains fast.
 //
 // Run with:
 //   v test perf/ -I ..
