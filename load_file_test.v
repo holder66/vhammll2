@@ -50,13 +50,14 @@ fn test_newer_with_prefixes() {
 	assert orange_file_type(lines) == 'orange_newer'
 }
 
+// a newer-style file with no class-flagged attribute is no longer orange_newer
 fn test_newer_without_prefixes() {
 	lines := ['name\tage\tspecies', 'bob\t30\tcat', 'amy\t25\tdog']
-	assert orange_file_type(lines) == 'orange_newer'
+	assert orange_file_type(lines) == 'unknown'
 }
 
 fn test_short_file_does_not_panic() {
-	assert orange_file_type(['a\tb', '1\t2']) == 'orange_newer'
+	assert orange_file_type(['a\tb', '1\t2']) == 'unknown'
 }
 
 fn test_empty_or_blank_is_unknown() {
@@ -66,7 +67,32 @@ fn test_empty_or_blank_is_unknown() {
 
 fn test_invalid_flag_line_is_not_older() {
 	lines := ['a\tb', 'd\tc', 'bogus\tclass']
-	assert orange_file_type(lines) == 'orange_newer'
+	assert orange_file_type(lines) == 'unknown'
+}
+
+fn test_newer_requires_exactly_one_class() {
+	assert orange_file_type(['c#y\tC#x', 'a\t1']) == 'orange_newer'
+	assert orange_file_type(['cD#y\tC#x', 'a\t1']) == 'orange_newer'
+	assert orange_file_type(['c#y\tc#z\tC#x', 'a\tb\t1']) == 'unknown'
+	assert orange_file_type(['C#x\tD#y', '1\ta']) == 'unknown'
+}
+
+fn test_class_flag_must_be_a_real_prefix() {
+	assert orange_file_type(['abc#y\tx', 'a\t1']) == 'unknown'
+	assert orange_file_type(['#c\tx', 'a\t1']) == 'unknown'
+	assert orange_file_type(['class\tx', 'a\t1']) == 'unknown'
+}
+
+fn test_newer_tolerates_whitespace_and_crlf() {
+	assert orange_file_type(['  c#y \tC#x\r', 'a\t1\r']) == 'orange_newer'
+}
+
+fn test_newer_with_weights_and_meta_columns() {
+	assert orange_file_type(['m#id\tw#wt\tc#y\tC#x', 'r1\t1\ta\t3']) == 'orange_newer'
+}
+
+fn test_older_unaffected_by_newer_rule() {
+	assert orange_file_type(['a\tb\tc', 'discrete\tcontinuous\td', '\t\tclass']) == 'orange_older'
 }
 
 fn test_extensions_and_missing_file() ! {

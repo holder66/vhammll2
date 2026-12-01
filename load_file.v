@@ -6,7 +6,7 @@ import regex
 
 const older_type_keywords = ['d', 'discrete', 'c', 'continuous', 'string', 'basket']
 const older_flag_keywords = ['i', 'ignore', 'c', 'class', 'm', 'meta']
-const newer_flag_chars = 'cimCDTS'
+const newer_flag_chars = 'cimwCDTS'
 
 
 // load_file returns a struct containing the datafile's contents,
@@ -24,7 +24,7 @@ pub fn load_file(path string, opts LoadOptions) Dataset {
 		'arff' { load_arff_file(path) }
 		'UKDA' { load_orange_newer_file(path, opts) }
 		'csv' { load_csv_file(path) }
-		else { panic('unrecognized file type') }
+		else { panic('unrecognized file type for "${path}": expected arff, csv, an older-format Orange file, or a newer-format Orange file with exactly one c# class attribute') }
 	}
 
 	ds.LoadOptions = opts
@@ -58,6 +58,11 @@ pub fn load_file(path string, opts LoadOptions) Dataset {
 // }
 
 // file_type returns 'arff', 'csv', 'orange_older', 'orange_newer' or 'unknown'.
+// A tab-delimited file is 'orange_newer' only if exactly one header field
+// carries a class flag (a prefix containing 'c' before the '#', eg 'c#gender'
+// or 'cD#gender'). Files that are neither orange_older nor orange_newer by
+// this rule, including newer-style files with no class attribute or with
+// more than one, are typed 'unknown'.
 pub fn file_type(path string) string {
 	ext := os.file_ext(path)
 	if ext == '.arff' {
@@ -71,17 +76,36 @@ pub fn file_type(path string) string {
 }
 
 // orange_file_type classifies the lines of a tab-delimited file.
+// orange_newer requires exactly one class-flagged header field.
 fn orange_file_type(lines []string) string {
 	if lines.len == 0 || lines[0].trim_space() == '' {
 		return 'unknown'
 	}
-	if lines[0].split('\t').any(it.trim_space().starts_with('c#')) {
+	classes := newer_class_count(lines[0])
+	if classes == 1 {
 		return 'orange_newer'
 	}
-	if is_orange_older(lines) {
+	if classes == 0 && is_orange_older(lines) {
 		return 'orange_older'
 	}
-	return 'orange_newer'
+	return 'unknown'
+}
+
+// newer_class_count returns how many header fields carry a 'c' (class) flag,
+// ie a valid flag prefix containing 'c' before the '#'.
+fn newer_class_count(header string) int {
+	mut n := 0
+	for field in header.trim_right('\r').split('\t') {
+		f := field.trim_space()
+		if !has_newer_flag_prefix(f) {
+			continue
+		}
+		idx := f.index('#') or { continue }
+		if f[..idx].contains('c') {
+			n++
+		}
+	}
+	return n
 }
 
 // has_newer_flag_prefix is true for names like 'c#class' or 'CD#age'.
