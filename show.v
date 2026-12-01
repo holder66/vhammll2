@@ -429,6 +429,16 @@ fn show_bins_for_trailer(bins []int) string {
 	return '${bins[0]} - ${bins[1]}'
 }
 
+// format_confusion_cell formats one confusion matrix cell: whole counts are
+// shown as integers, and averaged (non-integer) values with one decimal place.
+// The result is not padded; print_confusion_matrix() right-aligns it.
+fn format_confusion_cell(v f64) string {
+	if v == f64(int(v)) {
+		return '${int(v)}'
+	}
+	return '${v:.1f}'
+}
+
 // print_confusion_matrix
 fn print_confusion_matrix(result CrossVerifyResult) {
 	// collect confusion matrix rows into a matrix
@@ -450,7 +460,7 @@ fn print_confusion_matrix(result CrossVerifyResult) {
 	for row in confusion_matrix {
 		display_row = []
 		for col in row {
-			display_row << '${col:10.1g}'
+			display_row << format_confusion_cell(col)
 		}
 		display_confusion_matrix << display_row
 	}
